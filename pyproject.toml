@@ -13,7 +13,6 @@ dependencies = [
     "beautifulsoup4>=4.12",
     "certifi>=2024.2.2",
     "fastapi>=0.110",
-    "nltk>=3.8",
     "pydantic>=2.5",
     "uvicorn>=0.27",
 ]
