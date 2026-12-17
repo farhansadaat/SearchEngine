@@ -8,8 +8,8 @@ from collections import defaultdict
 from datetime import datetime
 import logging
 
-from utils.text_processor import TextProcessor
-from config import config
+from searchengine.utils.text_processor import TextProcessor
+from searchengine.config import config
 
 logger = logging.getLogger(__name__)
 

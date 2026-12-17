@@ -9,8 +9,8 @@ from urllib.parse import urlparse
 from datetime import datetime, timedelta
 import logging
 
-from utils.text_processor import HTMLProcessor, URLProcessor
-from config import config
+from searchengine.utils.text_processor import HTMLProcessor, URLProcessor
+from searchengine.config import config
 
 logger = logging.getLogger(__name__)
 

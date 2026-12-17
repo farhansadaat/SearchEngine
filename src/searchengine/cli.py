@@ -5,13 +5,13 @@ import asyncio
 import logging
 from typing import List
 
-from crawler.web_crawler import WebCrawler
-from indexer.indexer import Indexer
-from utils.text_processor import TextProcessor
-from ranking.ranker import Ranker
-from ranking.snippets import SnippetGenerator
-from utils.logger import setup_logging
-from config import config
+from searchengine.crawler.web_crawler import WebCrawler
+from searchengine.indexer.indexer import Indexer
+from searchengine.utils.text_processor import TextProcessor
+from searchengine.ranking.ranker import Ranker
+from searchengine.ranking.snippets import SnippetGenerator
+from searchengine.utils.logger import setup_logging
+from searchengine.config import config
 
 # Setup logging
 logger = setup_logging("search_engine")

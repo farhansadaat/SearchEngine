@@ -59,8 +59,12 @@ class Config:
     """Main configuration class."""
     
     def __init__(self):
-        self.project_root = Path(__file__).parent.parent
-        self.data_dir = self.project_root / "data"
+        # src/searchengine/config.py -> repository root is three levels up.
+        # SEARCH_ENGINE_DATA_DIR lets tests and deployments relocate all state.
+        self.project_root = Path(__file__).resolve().parents[2]
+        self.data_dir = Path(
+            os.environ.get("SEARCH_ENGINE_DATA_DIR", self.project_root / "data")
+        )
         self.data_dir.mkdir(exist_ok=True)
         
         # Initialize sub-configs

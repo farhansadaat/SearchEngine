@@ -3,7 +3,7 @@ Snippet generation for search results.
 """
 from typing import List, Optional
 import re
-from utils.text_processor import TextProcessor
+from searchengine.utils.text_processor import TextProcessor
 
 class SnippetGenerator:
     """Generates snippets from document text."""

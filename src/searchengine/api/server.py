@@ -7,11 +7,11 @@ from pydantic import BaseModel
 from typing import List, Optional
 import logging
 
-from utils.text_processor import TextProcessor
-from ranking.ranker import Ranker
-from ranking.snippets import SnippetGenerator
-from indexer.indexer import Indexer
-from config import config
+from searchengine.utils.text_processor import TextProcessor
+from searchengine.ranking.ranker import Ranker
+from searchengine.ranking.snippets import SnippetGenerator
+from searchengine.indexer.indexer import Indexer
+from searchengine.config import config
 
 logger = logging.getLogger(__name__)
 

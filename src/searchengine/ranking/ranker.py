@@ -137,7 +137,7 @@ class Ranker:
             inverted_index: InvertedIndex object
             config_obj: Configuration object
         """
-        from config import config as default_config
+        from searchengine.config import config as default_config
         self.config = config_obj or default_config.ranking
         self.inverted_index = inverted_index
         

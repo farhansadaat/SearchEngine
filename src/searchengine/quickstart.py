@@ -5,19 +5,12 @@ This script sets up and demonstrates the search engine.
 """
 
 import asyncio
-import sys
-from pathlib import Path
-
-# Add project root to path
-project_root = Path(__file__).parent
-sys.path.insert(0, str(project_root))
-
-from crawler.web_crawler import WebCrawler
-from indexer.indexer import Indexer
-from ranking.ranker import Ranker
-from utils.text_processor import TextProcessor
-from utils.logger import setup_logging
-from config import config
+from searchengine.crawler.web_crawler import WebCrawler
+from searchengine.indexer.indexer import Indexer
+from searchengine.ranking.ranker import Ranker
+from searchengine.utils.text_processor import TextProcessor
+from searchengine.utils.logger import setup_logging
+from searchengine.config import config
 
 logger = setup_logging("quickstart")
 
@@ -94,8 +87,8 @@ def main():
     print("QUICK START COMPLETE!")
     print("="*70)
     print("\nNext steps:")
-    print("1. Run interactive CLI: python main.py")
-    print("2. Start API server: python -m uvicorn api.server:app --reload")
+    print("1. Run interactive CLI: python -m searchengine.cli")
+    print("2. Start API server: uvicorn searchengine.api.server:app --reload")
     print("3. Check docs: http://localhost:8000/docs")
     print("4. Run tests: pytest tests/ -v")
     print()

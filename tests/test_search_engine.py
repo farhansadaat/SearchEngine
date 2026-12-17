@@ -7,11 +7,11 @@ from pathlib import Path
 import tempfile
 import json
 
-from crawler.web_crawler import WebCrawler, PageContent
-from indexer.indexer import Indexer, InvertedIndex
-from ranking.ranker import Ranker, TFIDFRanker
-from utils.text_processor import TextProcessor, HTMLProcessor, URLProcessor
-from config import CrawlerConfig, IndexerConfig
+from searchengine.crawler.web_crawler import WebCrawler, PageContent
+from searchengine.indexer.indexer import Indexer, InvertedIndex
+from searchengine.ranking.ranker import Ranker, TFIDFRanker
+from searchengine.utils.text_processor import TextProcessor, HTMLProcessor, URLProcessor
+from searchengine.config import CrawlerConfig, IndexerConfig
 
 class TestTextProcessor:
     """Test TextProcessor class."""
