@@ -8,6 +8,7 @@ Using a dict keyed by doc_id (instead of a list of postings) guarantees one
 posting per (term, document) pair, so document frequency is simply
 ``len(index[term])`` and TF lookup is O(1).
 """
+
 from __future__ import annotations
 
 import json

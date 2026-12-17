@@ -1,4 +1,5 @@
 """Regression tests for tokenization and HTML parsing fixes."""
+
 from searchengine.utils.text_processor import HTMLProcessor, TextProcessor
 
 

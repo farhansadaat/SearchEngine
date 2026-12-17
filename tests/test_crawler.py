@@ -1,4 +1,5 @@
 """Crawler tests against a real local HTTP server (no network access needed)."""
+
 from __future__ import annotations
 
 import asyncio

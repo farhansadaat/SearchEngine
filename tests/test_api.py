@@ -1,4 +1,5 @@
 """Endpoint tests using an injected in-memory search service."""
+
 from __future__ import annotations
 
 from collections.abc import Iterator
@@ -24,9 +25,7 @@ def client(tmp_path: Path) -> Iterator[TestClient]:
         )
         for i in range(5)
     ]
-    pages.append(
-        PageContent("https://ex.org/db", "<title>DB</title><body>SQL databases.</body>")
-    )
+    pages.append(PageContent("https://ex.org/db", "<title>DB</title><body>SQL databases.</body>"))
     indexer.index_pages(pages)
     with TestClient(create_app(SearchService(indexer))) as c:
         yield c
@@ -68,8 +67,14 @@ def test_stopword_only_query_returns_empty(client: TestClient) -> None:
 
 @pytest.mark.parametrize(
     "params",
-    [{}, {"q": ""}, {"q": "x" * 201}, {"q": "a", "limit": 0}, {"q": "a", "limit": 101},
-     {"q": "a", "offset": -1}],
+    [
+        {},
+        {"q": ""},
+        {"q": "x" * 201},
+        {"q": "a", "limit": 0},
+        {"q": "a", "limit": 101},
+        {"q": "a", "offset": -1},
+    ],
 )
 def test_validation_errors(client: TestClient, params: dict[str, object]) -> None:
     assert client.get("/search", params=params).status_code == 422

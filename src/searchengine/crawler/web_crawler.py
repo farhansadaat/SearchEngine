@@ -6,6 +6,7 @@ items consumed by ``max_workers`` worker tasks. ``queue.join()`` waits until
 every queued URL has been processed, so workers never exit just because the
 queue is momentarily empty while another worker is still fetching.
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -48,20 +49,21 @@ class RobotsTxtParser:
 
     @staticmethod
     async def _fetch(origin: str, session: aiohttp.ClientSession) -> RobotFileParser:
+        # parse() also marks the parser as "read"; an unread parser denies all.
         parser = RobotFileParser()
         try:
             async with session.get(
                 f"{origin}/robots.txt", timeout=aiohttp.ClientTimeout(total=5)
             ) as resp:
                 if resp.status in (401, 403):
-                    parser.disallow_all = True
+                    parser.parse(["User-agent: *", "Disallow: /"])
                 elif resp.status == 200:
                     parser.parse((await resp.text()).splitlines())
                 else:
-                    parser.allow_all = True
-        except (aiohttp.ClientError, asyncio.TimeoutError) as e:
+                    parser.parse([])  # no robots.txt: everything allowed
+        except (TimeoutError, aiohttp.ClientError) as e:
             logger.debug("Could not fetch robots.txt for %s: %s", origin, e)
-            parser.allow_all = True
+            parser.parse([])
         return parser
 
 
@@ -136,7 +138,7 @@ class WebCrawler:
                     html = await resp.text()
                     logger.info("Fetched %s", url)
                     return PageContent(url, html, resp.status)
-            except (aiohttp.ClientError, asyncio.TimeoutError) as e:
+            except (TimeoutError, aiohttp.ClientError) as e:
                 logger.warning("Error fetching %s (attempt %d): %s", url, attempt + 1, e)
                 if attempt < self.config.retry_attempts:
                     await asyncio.sleep(self.config.retry_backoff**attempt)
@@ -152,10 +154,13 @@ class WebCrawler:
     async def _process(self, url: str, depth: int) -> None:
         if self._reserved >= self.config.max_pages:
             return
-        if self.config.respect_robots_txt and self.session is not None:
-            if not await self.robots_parser.can_fetch(url, self.config.user_agent, self.session):
-                logger.info("Skipped %s (robots.txt)", url)
-                return
+        if (
+            self.config.respect_robots_txt
+            and self.session is not None
+            and not await self.robots_parser.can_fetch(url, self.config.user_agent, self.session)
+        ):
+            logger.info("Skipped %s (robots.txt)", url)
+            return
         self._reserved += 1
         page = await self.fetch_page(url)
         if page is None:

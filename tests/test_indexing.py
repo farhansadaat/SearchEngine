@@ -1,4 +1,5 @@
 """Regression tests for inverted-index and TF-IDF correctness bugs."""
+
 from __future__ import annotations
 
 from pathlib import Path

@@ -5,6 +5,7 @@ TF-IDF (baseline):
     score(q, d) = sum over query terms t of  tf(t, d) * log(N / df(t))
     multiplied by ``boost_title`` when t appears in the document title.
 """
+
 from __future__ import annotations
 
 import logging
@@ -58,7 +59,9 @@ class TFIDFRanker:
         """Raw term frequency of the term in the document."""
         return float(self.inverted_index.term_frequency(term, doc_id))
 
-    def score_document(self, query_terms: list[str], doc_id: int, doc_metadata: dict[str, Any]) -> float:
+    def score_document(
+        self, query_terms: list[str], doc_id: int, doc_metadata: dict[str, Any]
+    ) -> float:
         """
         Score a document for a query.
 

@@ -6,6 +6,7 @@ inject a service built on a small in-memory index; the module-level ``app``
 (used by ``uvicorn searchengine.api.server:app``) builds its service from the
 configured data directory at startup.
 """
+
 from __future__ import annotations
 
 import logging
