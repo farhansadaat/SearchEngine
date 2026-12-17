@@ -1,7 +1,7 @@
 """
 Configuration management for the search engine.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List
 import os
@@ -19,6 +19,9 @@ class CrawlerConfig:
     retry_attempts: int = 3
     retry_backoff: float = 2.0
     follow_external_links: bool = False
+    request_delay: float = 0.5  # seconds each worker waits between requests
+    # Regexes; when non-empty a URL must match at least one to be crawled.
+    allowed_url_patterns: List[str] = field(default_factory=list)
 
 @dataclass
 class IndexerConfig:
