@@ -146,8 +146,11 @@ class HTMLProcessor:
 
         for tag in soup(HTMLProcessor._NON_CONTENT_TAGS):
             tag.decompose()
+        # Body only: <title> lives in <head> and is indexed separately with a
+        # boost, so including it here would count it one extra time.
+        content_root = soup.body or soup
         # A separator keeps "<p>foo</p><p>bar</p>" from merging into "foobar".
-        result.text = _WHITESPACE_RE.sub(" ", soup.get_text(separator=" ")).strip()
+        result.text = _WHITESPACE_RE.sub(" ", content_root.get_text(separator=" ")).strip()
         return result
 
     @staticmethod

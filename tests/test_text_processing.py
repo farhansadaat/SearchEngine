@@ -44,3 +44,8 @@ def test_parse_extracts_all_fields_in_one_pass() -> None:
     assert parsed.description == "desc"
     assert parsed.headings == ["Head"]
     assert parsed.links == ["https://example.com/a"]
+
+
+def test_body_text_excludes_head_title() -> None:
+    html = "<html><head><title>Title</title></head><body><p>Body</p></body></html>"
+    assert HTMLProcessor.extract_text(html) == "Body"
